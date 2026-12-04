@@ -5,8 +5,9 @@ authors:
   - family-names: "Kumar"
     given-names: "Gaurang"
     email: "gaurangk.inbox@gmail.com"
-date-released: 2026-12-02
+date-released: 2026-12-04
 version: "1.0.0"
+doi: "10.5281/zenodo.24825605"
 license: MIT
 repository-code: "https://github.com/hapybeing/parity-separated-conjecture-10-1-proof"
 keywords:
