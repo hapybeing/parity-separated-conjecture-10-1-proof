@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{24, 62, 108}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={A Proof of a Parity-Bias Conjecture of Alanazi, Kalita, Mahanta, and Saikia},
+  pdfauthor={Gaurang Kumar}
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Qodeu}{q_{od}^{eu}}
+\newcommand{\Qedou}{q_{ed}^{ou}}
+\newcommand{\calQodeu}{\mathcal{Q}_{od}^{eu}}
+\newcommand{\calQedou}{\mathcal{Q}_{ed}^{ou}}
+
+\title{\bfseries A Proof of a Parity-Bias Conjecture for Non-Unitary Partitions with Parts Separated by Parity}
+\author{Gaurang Kumar\\ \small\texttt{gaurangk.inbox@gmail.com}}
+\date{December 2, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In a recent preprint (\href{https://arxiv.org/html/2611.38934v1}{arXiv:2611.38934v1}), Alanazi, Kalita, Mahanta, and Saikia studied inequalities and parity biases among non-unitary integer partitions whose parts are separated by parity. Working in the Ballantine--Welch convention \textup{(BW)}, they proved combinatorially that $\Qedou(n) > \Qodeu(n)$ for all odd $n > 7$, and conjectured (Conjecture~10.1) that the reverse inequality $\Qedou(n) < \Qodeu(n)$ holds for all even $n > 6$. We prove this conjecture in a strictly stronger form: for every integer $k \ge 1$,
+\[
+  \Qedou(2k) \;\le\; p(k) \;\le\; \Qodeu(2k),
+\]
+where $p(k)$ is the unrestricted partition function, with strict inequality $\Qedou(2k) < p(k)$ for $k = 2$ and every $k \ge 4$, and equality $\Qedou(2k) = p(k) = \Qodeu(2k)$ precisely for $k \in \{1, 3\}$. Our proof is completely elementary and self-contained, proceeding via a $q$-series telescoping identity that collapses the generating function of $\Qedou(2k)$ into an Euler-type sum over $(x;x)_N^{-1}$, followed by a direct term-by-term comparison with Euler's identities for $(x;x)_\infty^{-1}$ and $(-x;x)_\infty$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} integer partitions, parts separated by parity, partition inequalities, $q$-series, Euler's identities.\\
+\textbf{2020 Mathematics Subject Classification:} 05A17, 11P81, 11P84.
+
+\section{Introduction}
+
+Following Andrews~\cite{Andrews2018}, we consider integer partitions whose parts are separated by parity, meaning that either all even parts are strictly larger than all odd parts, or all odd parts are strictly larger than all even parts. In their recent study of non-unitary partitions (partitions in which parts equal to $1$ are forbidden), Alanazi, Kalita, Mahanta, and Saikia~\cite{AKMS2026} adopt the Ballantine--Welch convention \textup{(BW)}, under which partitions whose parts all share the same parity are included in the corresponding family.
+
+Specifically, for each integer $n \ge 1$, let:
+\begin{itemize}
+  \item $\calQodeu(n)$ be the set of non-unitary partitions of $n$ with distinct odd parts ($\ge 3$) and unrestricted even parts ($\ge 2$) such that every even part is strictly larger than every odd part (including all-even and all-odd-distinct non-unitary partitions), and let $\Qodeu(n) = |\calQodeu(n)|$;
+  \item $\calQedou(n)$ be the set of non-unitary partitions of $n$ with distinct even parts ($\ge 2$) and unrestricted odd parts ($\ge 3$) such that every odd part is strictly larger than every even part (including all-odd and all-even-distinct non-unitary partitions), and let $\Qedou(n) = |\calQedou(n)|$.
+\end{itemize}
+In~\cite[Theorem~1.12]{AKMS2026}, the authors proved combinatorially that $\Qedou(n) > \Qodeu(n)$ for all odd $n > 7$, and posed the complementary even case as an open problem~\cite[Conjecture~10.1]{AKMS2026}: in Convention \textup{(BW)}, $\Qedou(n) < \Qodeu(n)$ for all even $n > 6$.
+
+In this note we resolve Conjecture~10.1 affirmatively by showing that the unrestricted partition function $p(k)$ (which counts the all-even subset of $\calQodeu(2k)$) already strictly separates $\Qedou(2k)$ from $\Qodeu(2k)$.
+
+\begin{theorem}\label{thm:main}
+In Convention \textup{(BW)}, for every integer $k \ge 1$,
+\[
+  \Qedou(2k) \;\le\; p(k) \;\le\; \Qodeu(2k),
+\]
+where $p(k)$ denotes the number of unrestricted integer partitions of $k$. Moreover, $\Qedou(2k) < p(k)$ holds for $k = 2$ and for every $k \ge 4$, while $\Qedou(2k) = p(k) = \Qodeu(2k)$ holds precisely for $k \in \{1, 3\}$.
+\end{theorem}
+
+\begin{corollary}[Resolution of Conjecture~10.1 of~\cite{AKMS2026}]
+In Convention \textup{(BW)}, $\Qedou(n) < \Qodeu(n)$ for every even integer $n > 6$.
+\end{corollary}
+
+Throughout the paper we use standard $q$-Pochhammer notation: for $n \ge 0$,
+\[
+  (a; x)_n = \prod_{j=0}^{n-1} (1 - a x^j), \qquad (a; x)_\infty = \prod_{j=0}^{\infty} (1 - a x^j),
+\]
+and for formal power series $F(x) = \sum_{k \ge 0} f_k x^k$ and $G(x) = \sum_{k \ge 0} g_k x^k$ in $\mathbb{Z}[[x]]$, we write $F(x) \succeq G(x)$ to mean $f_k \ge g_k$ for all $k \ge 0$.
+
+\section{Generating Function Collapse}
+
+We first establish an elementary $q$-series telescoping identity.
+
+\begin{lemma}\label{lem:telescope}
+For every integer $a \ge 1$, the formal power series $T_a(x) := \sum_{m \ge 1} x^{am} (-x; x)_{m-1}$ satisfies
+\begin{equation}\label{eq:telescope}
+  T_a(x) \;=\; \sum_{j \ge 1} \frac{x^{ja + \binom{j}{2}}}{(x^a; x)_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using $(-x; x)_0 = 1$ and $(-x; x)_{m-1} - (-x; x)_{m-2} = x^{m-1}(-x; x)_{m-2}$ for $m \ge 2$, we compute
+\begin{align*}
+  (1 - x^a)\, T_a(x)
+  &= \sum_{m \ge 1} x^{am}(-x; x)_{m-1} - \sum_{m \ge 1} x^{a(m+1)}(-x; x)_{m-1} \\
+  &= x^a + \sum_{m \ge 2} x^{am}\bigl((-x; x)_{m-1} - (-x; x)_{m-2}\bigr) \\
+  &= x^a + \sum_{m \ge 2} x^{am + m - 1}(-x; x)_{m-2} \\
+  &= x^a + x^a \sum_{m \ge 1} x^{(a+1)m}(-x; x)_{m-1} \;=\; x^a\bigl(1 + T_{a+1}(x)\bigr).
+\end{align*}
+Dividing by $1 - x^a$ gives $T_a(x) = \frac{x^a}{1 - x^a} + \frac{x^a}{1 - x^a}\,T_{a+1}(x)$. Iterating $J$ times yields
+\[
+  T_a(x) \;=\; \sum_{j=1}^{J} \frac{x^{a + (a+1) + \dots + (a+j-1)}}{(x^a; x)_j} \;+\; \frac{x^{Ja + \binom{J}{2}}}{(x^a; x)_J}\, T_{a+J}(x).
+\]
+Since the minimum degree of the remainder term is $(J+1)a + \binom{J+1}{2} \to \infty$ as $J \to \infty$, passing to the limit in the $x$-adic topology of $\mathbb{Z}[[x]]$ gives~\eqref{eq:telescope}.
+\end{proof}
+
+We now apply Lemma~\ref{lem:telescope} to collapse the generating function of $\Qedou(2k)$ into a single Euler-type series with denominators $(x; x)_N$.
+
+\begin{proposition}\label{prop:collapse}
+With the convention $\Qedou(0) = 1$, we have
+\begin{equation}\label{eq:collapsed}
+  \sum_{k \ge 0} \Qedou(2k)\, x^k \;=\; (-x; x)_\infty \;+\; \sum_{N \ge 2} \frac{A_N^*(x)}{(x; x)_N},
+\end{equation}
+where for each integer $N \ge 2$,
+\[
+  A_N^*(x) \;:=\; \mathbf{1}_{N \text{ even}}\, x^{3N/2} \;+\; \sum_{s=1}^{\lfloor (N-1)/2 \rfloor} x^{\binom{N+1}{2} - 2s^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Every partition $\lambda \in \calQedou(2k)$ (for $k \ge 1$) consists of $r \ge 0$ distinct even parts $2d_1 > 2d_2 > \dots > 2d_r \ge 2$ and an even number $2s \ge 0$ of unrestricted odd parts $o_1 \ge o_2 \ge \dots \ge o_{2s} \ge 3$ such that $o_{2s} > 2d_1$ whenever $r, s \ge 1$. Separating three disjoint cases:
+\begin{enumerate}
+  \item \emph{No odd parts ($s = 0$):} $\lambda$ is a partition of $2k$ into distinct even parts $\ge 2$. Halving each part shows that these partitions (together with the empty partition at $k = 0$) have generating function $(-x; x)_\infty$.
+  \item \emph{No even parts ($r = 0$, $s \ge 1$):} writing $o_i = 3 + 2a_i$ with $a_1 \ge \dots \ge a_{2s} \ge 0$ gives $k = 3s + \sum_{i=1}^{2s} a_i$. Since partitions into at most $2s$ non-negative parts have generating function $(x; x)_{2s}^{-1}$, this case contributes $\sum_{s \ge 1} x^{3s}/(x; x)_{2s}$.
+  \item \emph{Both parities present ($r \ge 1$, $s \ge 1$):} set $m = d_1 \ge 1$. The remaining distinct parts $d_2 > \dots > d_r \ge 1$ have generating function $(-x; x)_{m-1}$, and writing $o_i = (2m+1) + 2a_i$ with $a_1 \ge \dots \ge a_{2s} \ge 0$ gives
+  \[
+    k \;=\; m + \sum_{j=2}^{r} d_j + s(2m+1) + \sum_{i=1}^{2s} a_i.
+  \]
+  Summing over $s \ge 1$ and $m \ge 1$ yields the contribution
+  \[
+    \sum_{s \ge 1} \frac{x^s}{(x; x)_{2s}} \sum_{m \ge 1} x^{(2s+1)m}(-x; x)_{m-1}
+    \;=\; \sum_{s \ge 1} \frac{x^s}{(x; x)_{2s}}\, T_{2s+1}(x).
+  \]
+\end{enumerate}
+Applying Lemma~\ref{lem:telescope} with $a = 2s + 1$ and noting that $(x; x)_{2s}(x^{2s+1}; x)_j = (x; x)_{2s+j}$, the mixed-parity sum becomes
+\[
+  \sum_{s \ge 1} \sum_{j \ge 1} \frac{x^{s + j(2s+1) + \binom{j}{2}}}{(x; x)_{2s+j}}.
+\]
+Setting $N = 2s + j \ge 3$ (so $j = N - 2s$ and $1 \le s \le \lfloor (N-1)/2 \rfloor$), the exponent simplifies algebraically to
+\[
+  s + (N - 2s)(2s + 1) + \frac{(N - 2s)(N - 2s - 1)}{2}
+  \;=\; s + \frac{(N - 2s)(N + 2s + 1)}{2}
+  \;=\; \binom{N+1}{2} - 2s^2.
+\]
+Combining this with the $r = 0$ sum $\sum_{s \ge 1} x^{3s}/(x; x)_{2s}$ (which contributes $x^{3N/2}/(x; x)_N$ precisely when $N = 2s \ge 2$ is even) establishes~\eqref{eq:collapsed}.
+\end{proof}
+
+\section{Term-by-Term Positivity and Proof of Theorem~\ref{thm:main}}
+
+Recall Euler's two classical identities (obtained by decomposing unrestricted and distinct-part partitions according to their largest part or number of parts):
+\[
+  \frac{1}{(x; x)_\infty} \;=\; \sum_{M \ge 0} \frac{x^M}{(x; x)_M},
+  \qquad
+  (-x; x)_\infty \;=\; \sum_{M \ge 0} \frac{x^{\binom{M+1}{2}}}{(x; x)_M}.
+\]
+Because the $M = 0$ and $M = 1$ terms agree, subtracting and shifting $M = N + 1$ for $M \ge 3$ gives
+\[
+  \frac{1}{(x; x)_\infty} - (-x; x)_\infty
+  \;=\; \frac{x^2 - x^3}{(x; x)_2} \;+\; \sum_{N \ge 2} \frac{x^{N+1} - x^{\binom{N+2}{2}}}{(x; x)_{N+1}}.
+\]
+Combining this with Proposition~\ref{prop:collapse}, we obtain the exact decomposition
+\begin{equation}\label{eq:decomp}
+  \sum_{k \ge 0} \bigl(p(k) - \Qedou(2k)\bigr)\, x^k \;=\; R_{\mathrm{fin}}(x) \;+\; \sum_{N \ge 7} \Delta_N(x),
+\end{equation}
+where for each $N \ge 2$,
+\[
+  \Delta_N(x) \;:=\; \frac{x^{N+1} - x^{\binom{N+2}{2}}}{(x; x)_{N+1}} - \frac{A_N^*(x)}{(x; x)_N},
+  \qquad
+  R_{\mathrm{fin}}(x) \;:=\; \frac{x^2 - x^3}{(x; x)_2} + \sum_{N=2}^{6} \Delta_N(x).
+\]
+
+We show that $\Delta_N(x) \succeq 0$ for every $N \ge 7$, and that $R_{\mathrm{fin}}(x)$ is manifestly positive for $k = 2$ and all $k \ge 4$. Throughout, we use the elementary monotonicity property: for any integers $0 \le \alpha \le \beta$ and $N \ge 1$,
+\[
+  \frac{x^\alpha - x^\beta}{(x; x)_N} \;=\; \frac{x^\alpha(1 + x + \dots + x^{\beta - \alpha - 1})}{(x^2; x)_{N-1}} \;\succeq\; 0.
+\]
+
+\begin{lemma}\label{lem:tail}
+For every integer $N \ge 7$, we have $\Delta_N(x) \succeq 0$.
+\end{lemma}
+
+\begin{proof}
+We treat odd and even $N$ separately.
+
+\medskip
+\noindent\textbf{Case 1: $N = 2m + 1$ is odd ($m \ge 3$).}
+Here $N + 1 = 2m + 2$ and $\binom{N+2}{2} = (m+1)(2m+3)$. Splitting the numerator as
+\[
+  x^{2m+2} - x^{(m+1)(2m+3)}
+  \;=\; \bigl(x^{2m+2} - x^{(m+1)(2m+2)}\bigr) \;+\; \bigl(x^{(m+1)(2m+2)} - x^{(m+1)(2m+3)}\bigr)
+\]
+and dividing the first difference by $1 - x^{2m+2}$ yields
+\[
+  \frac{x^{2m+2} - x^{(m+1)(2m+3)}}{(x; x)_{2m+2}}
+  \;=\; \frac{1}{(x; x)_{2m+1}} \sum_{j=1}^{m} x^{j(2m+2)}
+        \;+\; \frac{x^{(m+1)(2m+2)} - x^{(m+1)(2m+3)}}{(x; x)_{2m+2}}.
+\]
+Since $(m+1)(2m+2) < (m+1)(2m+3)$, monotonicity immediately gives
+\[
+  \frac{x^{(m+1)(2m+2)} - x^{(m+1)(2m+3)}}{(x; x)_{2m+2}} \;\succeq\; 0.
+\]
+Meanwhile, $A_{2m+1}^*(x) = \sum_{j=1}^{m} x^{e_j}$, where (setting $s = m + 1 - j \in \{1, \dots, m\}$)
+\[
+  e_j \;=\; \binom{2m+2}{2} - 2(m+1-j)^2 \;=\; (2m+1)(m+1) - 2(m+1-j)^2.
+\]
+For every $j \in \{1, 2, \dots, m\}$,
+\[
+  e_j - j(2m+2) \;=\; 2j(m + 1 - j) - (m + 1).
+\]
+As a concave quadratic in $j$, this expression attains its minimum on $[1, m]$ at the endpoints $j = 1$ and $j = m$, where it equals $m - 1 \ge 2 > 0$. Thus $e_j > j(2m+2)$ for all $1 \le j \le m$, so by monotonicity,
+\[
+  \Delta_{2m+1}(x)
+  \;=\; \frac{x^{(m+1)(2m+2)} - x^{(m+1)(2m+3)}}{(x; x)_{2m+2}}
+        \;+\; \sum_{j=1}^{m} \frac{x^{j(2m+2)} - x^{e_j}}{(x; x)_{2m+1}} \;\succeq\; 0.
+\]
+
+\medskip
+\noindent\textbf{Case 2: $N = 2m$ is even ($m \ge 4$).}
+Here $N + 1 = 2m + 1$ and $\binom{N+2}{2} = (m+1)(2m+1)$, so $1 - x^{2m+1}$ divides $x^{2m+1} - x^{(m+1)(2m+1)}$ exactly:
+\[
+  \frac{x^{2m+1} - x^{(m+1)(2m+1)}}{(x; x)_{2m+1}} \;=\; \frac{1}{(x; x)_{2m}} \sum_{j=1}^{m} x^{j(2m+1)}.
+\]
+On the other hand, $A_{2m}^*(x) = x^{3m} + \sum_{j=2}^{m} x^{e_j}$, where (setting $s = m + 1 - j \in \{1, \dots, m-1\}$)
+\[
+  e_j \;=\; m(2m+1) - 2(m+1-j)^2.
+\]
+Hence
+\[
+  \Delta_{2m}(x)
+  \;=\; \frac{x^{2m+1} - x^{3m} + x^{m(2m+1)} - x^{m(2m+1)-2}}{(x; x)_{2m}}
+        \;+\; \sum_{j=2}^{m-1} \frac{x^{j(2m+1)} - x^{e_j}}{(x; x)_{2m}}.
+\]
+For each $j \in \{2, \dots, m-1\}$,
+\[
+  e_j - j(2m+1) \;=\; (m - j)(2j - 3) - 2.
+\]
+Again, this is a concave quadratic in $j$, so on $[2, m-1]$ its minimum occurs at the endpoints: at $j = 2$ it equals $m - 4 \ge 0$, and at $j = m - 1$ it equals $2m - 7 \ge 1$. Thus $e_j \ge j(2m+1)$ for all $2 \le j \le m - 1$, and every term in the sum is $\succeq 0$.
+
+For the remaining $j \in \{1, m\}$ term, write $(x; x)_{2m} = (1 - x)(x^2; x)_{2m-1}$ and cancel $1 - x$:
+\begin{align*}
+  \frac{x^{2m+1} - x^{3m} - \bigl(x^{2m^2+m-2} - x^{2m^2+m}\bigr)}{(1 - x)(x^2; x)_{2m-1}}
+  &= \frac{x^{2m+1}(1 + x + \dots + x^{m-2}) - x^{2m^2+m-2}(1 + x)}{(x^2; x)_{2m-1}} \\
+  &= \frac{x^{2m+1}\sum_{t=2}^{m-2} x^t}{(x^2; x)_{2m-1}}
+     \;+\; \frac{x^{2m+1}(1 + x)\bigl(1 - x^{(2m-3)(m+1)}\bigr)}{(x^2; x)_{2m-1}},
+\end{align*}
+where we used $(2m^2 + m - 2) - (2m + 1) = 2m^2 - m - 3 = (2m - 3)(m + 1)$. Since $m \ge 4$, we have $2 \le m + 1 \le 2m - 1$ and $2m - 3 \ge 5$, so the factor $(1 - x^{m+1})$ appears in $(x^2; x)_{2m-1}$ and divides $1 - x^{(2m-3)(m+1)}$ with quotient $\sum_{t=0}^{2m-4} x^{t(m+1)} \succeq 0$. Both terms are therefore $\succeq 0$, proving $\Delta_{2m}(x) \succeq 0$.
+\end{proof}
+
+\begin{lemma}\label{lem:fin}
+The finite-sum remainder $R_{\mathrm{fin}}(x)$ satisfies the exact rational identity
+\begin{equation}\label{eq:rfin}
+  R_{\mathrm{fin}}(x)
+  \;=\; \frac{x^2 + x^{20}}{(x^2; x)_5}
+        \;+\; \frac{x^9 + x^{12}}{(1-x^2)(1-x^3)(1-x^4)(1-x^6)}
+        \;+\; \frac{x^{11}}{(1-x^2)(1-x^3)(1-x^5)(1-x^6)}.
+\end{equation}
+In particular, $R_{\mathrm{fin}}(x) \succeq 0$, and $[x^k] R_{\mathrm{fin}}(x) \ge 1$ for $k = 2$ and every integer $k \ge 4$.
+\end{lemma}
+
+\begin{proof}
+Putting $R_{\mathrm{fin}}(x) = \frac{x^2 - x^3}{(x; x)_2} + \sum_{N=2}^{6} \Delta_N(x)$ over the common denominator $(x; x)_7$, direct polynomial expansion shows that the numerator is divisible by $(1 - x)(1 - x^7)$ with exact quotient
+\[
+  P(x) \;=\; x^2 + x^9 + x^{11} + x^{12} - x^{14} - x^{15} - x^{17} + x^{20}.
+\]
+Grouping the three negative terms as
+\[
+  P(x) \;=\; (x^2 + x^{20}) \;+\; (x^9 + x^{12})(1 - x^5) \;+\; x^{11}(1 - x^4)
+\]
+and dividing by $(x^2; x)_5 = (1 - x^2)(1 - x^3)(1 - x^4)(1 - x^5)(1 - x^6)$ yields~\eqref{eq:rfin}.
+
+Each of the three summands in~\eqref{eq:rfin} has non-negative power series coefficients, and the first summand dominates $x^2/((1-x^2)(1-x^3))$. Since every integer $m \ge 2$ can be written as $m = 2a + 3b$ with integers $a, b \ge 0$ (and $m = 0$ is $2\cdot 0 + 3\cdot 0$), we obtain $[x^k] R_{\mathrm{fin}}(x) \ge [x^{k-2}] ((1-x^2)(1-x^3))^{-1} \ge 1$ for $k = 2$ and for every $k \ge 4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First, in Convention \textup{(BW)}, every non-unitary partition of $2k$ whose parts are all even lies in $\calQodeu(2k)$. Dividing every part by $2$ gives a bijection with the unrestricted partitions of $k$, so $p(k) \le \Qodeu(2k)$ for all $k \ge 1$.
+
+Second, by~\eqref{eq:decomp}, Lemma~\ref{lem:tail}, and Lemma~\ref{lem:fin},
+\[
+  p(k) - \Qedou(2k) \;\ge\; [x^k] R_{\mathrm{fin}}(x) \;\ge\; 0
+\]
+for all $k \ge 1$, with strict inequality $p(k) - \Qedou(2k) \ge 1$ for $k = 2$ and every $k \ge 4$. Finally, for $k = 1$ ($n = 2$) we have $\Qedou(2) = p(1) = \Qodeu(2) = 1$, and for $k = 3$ ($n = 6$) we have $\Qedou(6) = p(3) = \Qodeu(6) = 3$ (the partitions $(6)$, $(4,2)$, $(3,3)$ in $\calQedou(6)$, and $(6)$, $(4,2)$, $(2,2,2)$ in $\calQodeu(6)$). This completes the proof.
+\end{proof}
+
+\begin{remark}
+In fact, $p(k) < \Qodeu(2k)$ also holds strictly for every $k \ge 4$: for $k = 4$, $(5,3) \in \calQodeu(8)$ is not all-even; for $k \ge 7$, $(2k-8, 5, 3) \in \calQodeu(2k)$ has $2k - 8 \ge 6 > 5$; and for $k = 5, 6$, the all-odd-distinct partitions $(7,3) \in \calQodeu(10)$ and $(9,3) \in \calQodeu(12)$ are not all-even. Table~\ref{tab:values} illustrates the inequalities for $1 \le k \le 12$.
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact values of $\Qedou(2k)$, $p(k)$, and $\Qodeu(2k)$ in Convention \textup{(BW)} for $1 \le k \le 12$.}
+\label{tab:values}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+$n = 2k$ & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20 & 22 & 24 \\
+\midrule
+$\Qedou(2k)$ & 1 & 1 & 3 & 4 & 6 & 9 & 13 & 17 & 24 & 33 & 42 & 57 \\
+$p(k)$ & 1 & 2 & 3 & 5 & 7 & 11 & 15 & 22 & 30 & 42 & 56 & 77 \\
+$\Qodeu(2k)$ & 1 & 2 & 3 & 6 & 8 & 13 & 18 & 26 & 35 & 50 & 65 & 90 \\
+\midrule
+$p(k) - \Qedou(2k)$ & 0 & 1 & 0 & 1 & 1 & 2 & 2 & 5 & 6 & 9 & 14 & 20 \\
+$\Qodeu(2k) - \Qedou(2k)$ & 0 & 1 & 0 & 2 & 2 & 4 & 5 & 9 & 11 & 17 & 23 & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{AKMS2026}
+A.~M. Alanazi, G.~Kalita, P.~J. Mahanta, and M.~P. Saikia,
+\emph{Inequalities and Parity Biases involving Partitions with Parts Separated by Parity},
+preprint (November 28, 2026), \href{https://arxiv.org/html/2611.38934v1}{arXiv:2611.38934v1}.
+
+\bibitem{Andrews2018}
+G.~E. Andrews,
+\emph{Integer partitions with parts separated by parity},
+Ann. Comb. \textbf{23} (2019), 241--248.
+
+\end{thebibliography}
+
+\end{document}

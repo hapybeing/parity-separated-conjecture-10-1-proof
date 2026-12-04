@@ -1,0 +1,27 @@
+{
+  "title": "A Proof of a Parity-Bias Conjecture for Non-Unitary Partitions with Parts Separated by Parity",
+  "description": "Resolves Conjecture 10.1 of Alanazi, Kalita, Mahanta, and Saikia (arXiv:2611.38934v1) in a strictly stronger form: in the Ballantine-Welch convention (BW), q_ed^ou(2k) <= p(k) <= q_od^eu(2k) for all k >= 1, with strict inequality q_ed^ou(2k) < p(k) for k = 2 and all k >= 4. Includes the self-contained LaTeX manuscript and an independent Python/SymPy verification script.",
+  "creators": [
+    {
+      "name": "Kumar, Gaurang"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "keywords": [
+    "integer partitions",
+    "parts separated by parity",
+    "partition inequalities",
+    "q-series",
+    "Euler's identities",
+    "arXiv:2611.38934"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.38934",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
